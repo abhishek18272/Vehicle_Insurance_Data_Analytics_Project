@@ -2,7 +2,7 @@
 
 The analysis uses `vehicle_insurance.csv`, which contains 381,109 rows and 12 columns. Each row represents one customer.
 
-The CSV was provided as part of the vehicle insurance EDA mini-project. Its column definitions match the [Health Insurance Cross Sell Prediction dataset](https://www.kaggle.com/datasets/anmolkumar/health-insurance-cross-sell-prediction).
+The CSV was provided as part of the vehicle insurance EDA mini-project.
 
 ## Data dictionary
 
