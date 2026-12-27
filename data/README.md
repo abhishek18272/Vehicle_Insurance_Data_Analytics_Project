@@ -1,39 +1,45 @@
-# Dataset information
+# What counts as a response?
 
-The analysis uses `vehicle_insurance.csv`, which contains 381,109 rows and 12 columns. Each row represents one customer.
+In [vehicle_insurance.csv](vehicle_insurance.csv), each row represents one customer. A 1 in `Response` means the customer showed interest in the offer. A 0 means they didn’t. There’s no field confirming a purchase.
 
-The CSV was provided as part of the vehicle insurance EDA mini-project.
+I used the mean of that column to compare groups of different sizes. Here’s the calculation for customers who reported damage and had no previous insurance.
 
-## Data dictionary
+```python
+df1 = df[(df["Previously_Insured"]==0) & (df["Vehicle_Damage"]=="Yes")]
+round(df1["Response"].mean()*100,2)
+```
 
-| Column name | Meaning | Values or format |
-| --- | --- | --- |
-| `id` | Unique customer identifier | Integer |
-| `Gender` | Customer gender as recorded in the file | Male, Female |
-| `Age` | Customer age in years | 20–85 |
-| `Driving_License` | Whether the customer has a driving licence | 0 = no, 1 = yes |
-| `Region_Code` | Anonymised code for the customer region | 53 distinct codes |
-| `Previously_Insured` | Whether the customer already has vehicle insurance | 0 = no, 1 = yes |
-| `Vehicle_Age` | Age category of the vehicle | `< 1 Year`, `1-2 Year`, `> 2 Years` |
-| `Vehicle_Damage` | Whether the customer's vehicle has been damaged in the past | Yes, No |
-| `Annual_Premium` | Annual premium amount | Numeric, in the dataset's original units |
-| `Policy_Sales_Channel` | Anonymised code identifying the outreach or sales channel | 155 distinct codes |
-| `Vintage` | Number of days the customer has been associated with the insurer | 10–299 |
-| `Response` | Whether the customer is interested in the vehicle insurance offer | 0 = no, 1 = yes |
+That gives 25.01%. The same 45,642 people account for 97.71% of all interested customers. The difference is which group I divide by.
 
-## Data quality checks
+| Question | Calculation | Result |
+|---|---:|---:|
+| How much of the customer list is in this group? | 182,491 / 381,109 | 47.88% |
+| How many people in the group showed interest? | 45,642 / 182,491 | 25.01% |
+| How much of the total interest came from this group? | 45,642 / 46,710 | 97.71% |
 
-- Missing values — 0
-- Duplicate rows — 0
-- Repeated customer IDs — 0
-- Values above the upper premium IQR fence (61,892.5) — 10,320
-- Minimum annual premium — 2,630
-- Maximum annual premium — 540,165
+## What the columns mean
 
-The repeated and unusually high premium values were retained. Region and sales channel codes were treated as labels rather than numerical measures.
+| Column | How I used it |
+|---|---|
+| `id` | Checked for repeated customer IDs. |
+| `Gender` | Compared the recorded Male and Female groups. |
+| `Age` | Grouped ages from 20 to 85 into bands. |
+| `Driving_License` | 1 means the customer has a licence and 0 means they don’t. |
+| `Region_Code` | Compared 53 regions. The file doesn’t name them. |
+| `Previously_Insured` | 1 means the customer already had vehicle insurance and 0 means they didn’t. |
+| `Vehicle_Age` | Compared vehicles under one year old, one to two years old and over two years old. |
+| `Vehicle_Damage` | Yes or No for past damage. |
+| `Annual_Premium` | Compared annual premiums in the original units. |
+| `Policy_Sales_Channel` | Compared 155 channels by customer count and response rate. |
+| `Vintage` | Days with the insurer, ranging from 10 to 299. |
+| `Response` | Used the sum for interested customers and the mean for the response rate. |
 
-## Getting the dataset
+## Checks I made before grouping
 
-The supplied CSV is included in the project package. The notebook reads it from `data/vehicle_insurance.csv`. If it is omitted from a public repository, obtain the labelled training CSV from the linked dataset or the course materials and save it under this name. The file must contain the `Response` column.
+I found no missing values, duplicate rows or repeated IDs in the 381,109 records. I treated channel and region codes as labels.
 
-Permission to redistribute the supplied CSV publicly has not been verified. Check the original dataset's terms or course permission before publishing the data. The notebook, report and chart can be shared independently while users obtain the CSV from the source.
+Premiums ranged from 2,630 to 540,165. The IQR rule flagged 10,320 values above 61,892.5. I kept them in the tables. I stopped the histogram at the 99th percentile so the rest of the distribution was easier to read.
+
+I used the CSV supplied for the vehicle insurance mini-project. I haven’t verified permission to redistribute it. If you use a separate copy, check its terms and keep the `Response` column.
+
+[Back to the analysis](../README.md) · [Open the notebook](../vehicle_insurance_project_notebook.ipynb)

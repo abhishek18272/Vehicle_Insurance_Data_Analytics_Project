@@ -1,0 +1,10 @@
+# Local Python and notebook files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.DS_Store
+
+# Extra copies I use when running the notebook locally
+/Vehicle_Insurance.csv
+/vehicle_insurance.csv
