@@ -2,7 +2,7 @@
 
 I wanted to see which customers showed interest in vehicle insurance. Out of 381,109 customers, 46,710 showed interest. That's **12.26%** of the list.
 
-[Open the notebook](vehicle_insurance_project_notebook.ipynb) · [What the columns mean](data/README.md) · [Read the original report](vehicle_insurance_report.pdf)
+[Open the notebook](vehicle_insurance_project_notebook.ipynb) · [What the columns mean](data/README.md) · [Read the PDF report](vehicle_insurance_report.pdf)
 
 ## 1. Univariate analysis
 
@@ -31,11 +31,15 @@ I first checked past vehicle damage on its own. Among customers who reported dam
 
 [See the chart for previous insurance and vehicle damage](chart/damage_and_insurance.png)
 
-I also compared [sales channels 26 and 152](chart/channel_response.png). Even when I looked only at customers with past damage and no previous insurance, the response rates were different. The median ages were 49 and 24, so I couldn't tell how much of the difference came from the channel itself.
+I also compared sales channels 26 and 152. I first checked everyone in each channel. Then I looked only at customers who reported damage and had no previous insurance.
+
+![Response rates for channels 26 and 152, overall and among customers with past damage and no previous insurance](chart/channel_response.png)
+
+Within that group, 30.70% showed interest in channel 26 and 12.74% in channel 152. The median ages were 49 and 24, respectively. I couldn't tell from these figures how much of the difference came from the channel itself.
 
 ## What I found
 
-The first row of the table stood out to me. About **one in four** customers in that group showed interest. The group made up 47.88% of the customer list and accounted for 97.71% of all interested customers.
+About **one in four** customers with past damage and no previous insurance showed interest. This group made up 47.88% of the customer list and accounted for 97.71% of all interested customers.
 
 I saw almost no difference when I grouped customers by how long they'd been with the insurer. The three response rates were 12.25%, 12.27% and 12.25%.
 
@@ -50,4 +54,4 @@ python -m pip install -r requirements.txt
 python -m jupyterlab vehicle_insurance_project_notebook.ipynb
 ```
 
-In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves five plots in [chart/](chart/).
+In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves [five charts](chart/README.md) in the project folder.
