@@ -8,8 +8,3 @@ __pycache__/
 # Extra copies I use when running the notebook locally
 /Vehicle_Insurance.csv
 /vehicle_insurance.csv
-
-# Trained models and local scores
-*.joblib
-/predictions.csv
-/calls.csv
