@@ -2,7 +2,7 @@
 
 I used pandas and Matplotlib in Python to see which customers showed interest in vehicle insurance.
 
-In the [dataset](data/vehicle_insurance.csv), `Response` is 1 if the customer was interested and 0 otherwise. I added up the 1s and got **46,710 out of 381,109 customers (12.26%)**. The file doesn't say who bought a policy.
+In the [dataset](data/vehicle_insurance.csv), `Response` is 1 if the customer was interested and 0 otherwise. I added up the 1s and got 46,710 interested customers out of 381,109. That gives an overall response rate of **12.26%**. The file doesn't say who bought a policy.
 
 [Notebook](vehicle_insurance_project_notebook.ipynb) · [What the columns mean](data/README.md) · [Charts](chart/README.md)
 
@@ -10,11 +10,13 @@ In the [dataset](data/vehicle_insurance.csv), `Response` is 1 if the customer wa
 
 I checked for missing values, duplicate rows and repeated customer IDs. I didn't find any, so I kept all the rows.
 
-### Customer age
+### Customer age and tenure
 
-The largest age group was 20–29, with 155,203 customers. That's more than twice the number of customers aged 40–49 (76,846).
+I plotted the data before deciding how to group it. The CSV calls customer tenure `Vintage`. I renamed it `Tenure_Days` in the notebook because it measures how many days each person had been a customer of the insurer.
 
-![Customer counts across six age groups, with the largest group aged 20–29](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png)
+![Ages peak at 24. Customer tenure is spread fairly evenly across the 10-day groups.](chart/age_and_tenure.png)
+
+The most common age was 24. Customer tenure ranged from 10 to 299 days, with roughly the same number of customers in each 10-day group.
 
 ### Annual premium
 
@@ -24,45 +26,75 @@ The first bar caught my eye, so I checked how often each premium appeared. The l
 
 I stopped the chart at 72,963 (the 99th percentile) to make it easier to read. I kept the higher premiums in my calculations.
 
+### How I chose the groups
+
+I used `pd.cut` for age, premium and tenure. I picked the cutoffs from the distributions above before comparing response rates.
+
+- For age, I used the quartiles (25, 36 and 49 years). That gave me a narrower group for customers in their early twenties.
+- For annual premium, I used the quartiles from the full dataset (24,405, 31,669 and 39,400). This gave me four groups of similar size despite the high premiums.
+- For customer tenure, I used `bins=3` to split the fairly even distribution into three equal intervals.
+
+![Customer counts for the four age groups, with 114,505 customers aged 20–25](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png)
+
+The age groups aren't exactly the same size. For example, 20,636 customers were 25 years old. I kept them all in the first group.
+
+### Other columns
+
+I counted the customers in each category. For example, vehicle age already had three groups. Region and sales channel codes are labels, so I kept them as they were. I used customer IDs only to check for duplicates.
+
 ## 2. Bivariate analysis
 
 ### Which age group showed the most interest?
 
-The age groups were different sizes, so I compared percentages. For example, 6,374 of the 155,203 customers aged 20–29 showed interest. That's 4.11%.
+The 20–25 group had the most customers. Of the 114,505 people in this group, 4,047 showed interest (3.53%).
 
-The 40–49 group was about half the size, but 16,319 customers showed interest. It had the highest response rate at 21.24%.
+The 37–49 group had the most interested customers (20,152) and the highest response rate (21.34%).
 
-![Response rates by age, from 4.11% for ages 20–29 to a peak of 21.24% for ages 40–49](chart/age_response.png)
+![Response rates by age, from 3.53% for ages 20–25 to a peak of 21.34% for ages 37–49](chart/age_response.png)
 
 <details>
 <summary>See the numbers for each age group</summary>
 
 | Age group | Customers | Interested | Response rate |
 |---|---:|---:|---:|
-| 20–29 | 155,203 | 6,374 | 4.11% |
-| 30–39 | 54,253 | 10,856 | 20.01% |
-| 40–49 | 76,846 | 16,319 | 21.24% |
-| 50–59 | 48,034 | 8,497 | 17.69% |
-| 60–69 | 29,023 | 3,325 | 11.46% |
-| 70–89 | 17,750 | 1,339 | 7.54% |
+| 20–25 | 114,505 | 4,047 | 3.53% |
+| 26–36 | 77,373 | 9,350 | 12.08% |
+| 37–49 | 94,424 | 20,152 | 21.34% |
+| 50–85 | 94,807 | 13,161 | 13.88% |
 
 </details>
 
-### Vehicle damage and age
+### Past damage and vehicle age
 
 Of the customers who reported past damage, 23.77% showed interest. For customers without past damage, it was just 0.52%.
 
 Customers with vehicles over two years old had the highest response rate (29.37%). The largest number of interested customers (34,806) had vehicles that were one to two years old.
 
-### Time with the insurer
+### Annual premium and interest
 
-I grouped customers by how many days they'd been with the insurer. The highest and lowest response rates were just 0.02 percentage points apart.
+The response rate dipped from 11.82% to 10.44% between the first two groups, then rose to 12.20% and 14.57%.
 
-| Time with the insurer | Customers | Interested | Response rate |
+<details>
+<summary>See the numbers for each premium group</summary>
+
+| Annual premium | Customers | Interested | Response rate |
 |---|---:|---:|---:|
-| 1–100 days | 119,817 | 14,680 | 12.25% |
-| 101–200 days | 131,569 | 16,138 | 12.27% |
-| 201–300 days | 129,723 | 15,892 | 12.25% |
+| 2,630–24,405 | 95,283 | 11,261 | 11.82% |
+| 24,406–31,669 | 95,286 | 9,945 | 10.44% |
+| 31,670–39,400 | 95,263 | 11,625 | 12.20% |
+| 39,401–540,165 | 95,277 | 13,879 | 14.57% |
+
+</details>
+
+### Customer tenure
+
+| Customer tenure | Customers | Interested | Response rate |
+|---|---:|---:|---:|
+| 10–106 days | 127,770 | 15,636 | 12.24% |
+| 107–202 days | 126,225 | 15,513 | 12.29% |
+| 203–299 days | 127,114 | 15,561 | 12.24% |
+
+The gap between the highest and lowest rates was only about 0.05 percentage points.
 
 ## 3. Multivariate analysis
 
@@ -79,11 +111,11 @@ I grouped customers by whether they had reported damage and whether they already
 
 ![Response rates by previous insurance and vehicle damage, highest for customers with damage and no previous insurance](chart/damage_and_insurance.png)
 
-Among customers who reported damage, about one in four without previous insurance showed interest (25.01%). For those who already had insurance, the rate was 0.87%.
+Among customers who reported damage, 25.01% showed interest if they had no previous vehicle insurance. For those who already had vehicle insurance, the rate was 0.87%.
 
 ### Sales channels 26 and 152
 
-Channel 26 had a higher response rate than channel 152. I wanted to see if they reached similar customers.
+Channel 26 had a higher response rate than channel 152. I wanted to see if the two channels had similar customers.
 
 Customers with past damage and no previous insurance made up 64.35% of channel 26 and 20.89% of channel 152.
 
@@ -93,9 +125,9 @@ When I looked at just this group, the rates were 30.70% for channel 26 and 12.74
 
 ## What I found
 
-When I counted everyone, the 20–29 age group was the largest. When I counted only interested customers, the 40–49 group came first.
+I saw a bigger difference in interest across age groups than across tenure groups. Among the four age groups, customers aged 37–49 had the highest response rate. All three tenure groups were close to 12.25%.
 
-I did the same check for past damage and previous insurance. Customers with past damage and no previous insurance made up 47.88% of the full dataset. Among the 46,710 interested customers, 45,642 were in this group. That's **97.71%**.
+Customers with past damage and no previous vehicle insurance made up 47.88% of the full dataset. Among the 46,710 interested customers, 45,642 were in this group. That's **97.71%**.
 
 ## Run the notebook
 
@@ -106,4 +138,4 @@ python -m pip install -r requirements.txt
 python -m jupyterlab vehicle_insurance_project_notebook.ipynb
 ```
 
-In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves all five plots in the `chart` folder.
+In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves all six plots in the `chart` folder.

@@ -2,20 +2,20 @@
 
 In [vehicle_insurance.csv](vehicle_insurance.csv), each row represents one customer. A 1 in `Response` means the customer showed interest in the offer. A 0 means they didn’t. There’s no field confirming a purchase.
 
-I used the mean of that column to compare groups of different sizes. Here’s the calculation for customers who reported damage and had no previous insurance.
+I multiplied the mean of `Response` by 100 to get the percentage of customers who showed interest in each group. Here’s the calculation for customers who reported damage and had no previous insurance.
 
 ```python
 df1 = df[(df["Previously_Insured"]==0) & (df["Vehicle_Damage"]=="Yes")]
 round(df1["Response"].mean()*100,2)
 ```
 
-That gives 25.01%. The same 45,642 people account for 97.71% of all interested customers. The difference is which group I divide by.
+Of the 182,491 customers in this group, 45,642 showed interest. I used different totals to answer the three questions below.
 
 | Question | Calculation | Result |
 |---|---:|---:|
-| How much of the customer list is in this group? | 182,491 / 381,109 | 47.88% |
-| How many people in the group showed interest? | 45,642 / 182,491 | 25.01% |
-| How much of the total interest came from this group? | 45,642 / 46,710 | 97.71% |
+| What percentage of all customers were in this group? | 182,491 / 381,109 × 100 | 47.88% |
+| What percentage of this group showed interest? | 45,642 / 182,491 × 100 | 25.01% |
+| What percentage of all interested customers were in this group? | 45,642 / 46,710 × 100 | 97.71% |
 
 ## How I compared sales channels
 
@@ -26,7 +26,7 @@ I checked all customers in each channel first. Then I used the same filter as ab
 | 26 | 79,700 | 15,891 (19.94%) | 51,284 | 15,744 (30.70%) | 49 |
 | 152 | 134,784 | 3,858 (2.86%) | 28,156 | 3,586 (12.74%) | 24 |
 
-For example, I divided 15,744 by 51,284 to get the 30.70% shown in the [channel chart](../chart/channel_response.png). The median ages show that the two groups still differed after I applied the filter.
+In channel 26, 15,744 of the 51,284 customers who met both conditions showed interest. That's the 30.70% in the [channel chart](../chart/channel_response.png). The median ages show that the two groups still differed after I applied the filter.
 
 ## What the columns mean
 
@@ -34,7 +34,7 @@ For example, I divided 15,744 by 51,284 to get the 30.70% shown in the [channel 
 |---|---|
 | `id` | Checked for repeated customer IDs. |
 | `Gender` | Compared the recorded Male and Female groups. |
-| `Age` | Grouped ages into 20-29, 30-39, 40-49, 50-59, 60-69 and 70-89. The oldest customer was 85. |
+| `Age` | Customer age in years, ranging from 20 to 85. |
 | `Driving_License` | 1 means the customer has a licence and 0 means they don’t. |
 | `Region_Code` | Compared 53 regions. The file doesn’t name them. |
 | `Previously_Insured` | 1 means the customer already had vehicle insurance and 0 means they didn’t. |
@@ -42,8 +42,20 @@ For example, I divided 15,744 by 51,284 to get the 30.70% shown in the [channel 
 | `Vehicle_Damage` | Yes or No for past damage. |
 | `Annual_Premium` | Compared annual premiums in the original units. |
 | `Policy_Sales_Channel` | Compared 155 channels by customer count and response rate. |
-| `Vintage` | Grouped days with the insurer into 1-100, 101-200 and 201-300. The actual values ranged from 10 to 299. |
-| `Response` | Used the sum for interested customers and the mean for the response rate. |
+| `Vintage` | Customer tenure in days. I used `Tenure_Days` in the notebook and kept `Vintage` in the CSV. Tenure ranged from 10 to 299 days. |
+| `Response` | The sum counts interested customers. The mean multiplied by 100 gives the response rate as a percentage. |
+
+## How I used `pd.cut`
+
+I checked the [age and tenure distributions](../chart/age_and_tenure.png) and the [premium histogram](../chart/Annual%20premiums%20up%20to%20the%2099th%20percentile.png) first.
+
+| Column | How I chose the cutoffs | Groups in the notebook |
+|---|---|---|
+| Age | The 25th, 50th and 75th percentiles | 20–25, 26–36, 37–49, 50–85 years |
+| Annual premium | The same percentiles, using every premium | 2,630–24,405, 24,406–31,669, 31,670–39,400, 39,401–540,165 |
+| Customer tenure | Three equal widths across the observed range | 10–106, 107–202, 203–299 days |
+
+I included the lowest value. Each group also includes its upper limit. For example, everyone aged 25 is in the first age group. I labelled each group with the lowest and highest values I found in it.
 
 ## Checks I made before grouping
 
