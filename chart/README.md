@@ -10,4 +10,4 @@ I made these five charts in the [notebook](../vehicle_insurance_project_notebook
 | Multivariate | [Past damage and previous insurance](damage_and_insurance.png) | Among customers who reported damage, 25.01% showed interest without previous insurance and 0.87% with it. |
 | Multivariate | [Sales channels 26 and 152](channel_response.png) | The response rate was higher in channel 26 both overall and within the group with past damage and no previous insurance. |
 
-[How I calculated the rates](../data/README.md) · [Read the report](../vehicle_insurance_report.pdf)
+[How I calculated the rates](../data/README.md) · [Back to the analysis](../README.md)

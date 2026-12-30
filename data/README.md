@@ -53,4 +53,4 @@ Premiums ranged from 2,630 to 540,165. The IQR rule flagged 10,320 values above 
 
 I used the CSV supplied for the vehicle insurance mini-project. I haven’t verified permission to redistribute it. If you use a separate copy, check its terms and keep the `Response` column.
 
-[Back to the analysis](../README.md) · [Open the notebook](../vehicle_insurance_project_notebook.ipynb) · [Read the PDF report](../vehicle_insurance_report.pdf)
+[Back to the analysis](../README.md) · [Open the notebook](../vehicle_insurance_project_notebook.ipynb) · [View the charts](../chart/README.md)
