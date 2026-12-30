@@ -1,16 +1,26 @@
 # Vehicle insurance analysis
 
-If I could follow up with only half the customers on this list, who would I contact first?
+I wanted to see which customers showed interest in vehicle insurance. Out of 381,109 customers, 46,710 showed interest. That's **12.26%** of the list.
 
-I started with 381,109 customers. Of those, 46,710 showed interest in vehicle insurance. When I grouped them by previous insurance and vehicle damage, I found that **45,642 of those 46,710 interested customers fell into one group**.
+[Open the notebook](vehicle_insurance_project_notebook.ipynb) · [What the columns mean](data/README.md) · [Read the PDF report](vehicle_insurance_report.pdf)
 
-[Open the notebook](vehicle_insurance_project_notebook.ipynb) · [Read the PDF report](vehicle_insurance_report.pdf) · [How I read the data](data/README.md)
+## 1. Univariate analysis
 
-## Why I checked both columns
+I checked for missing values, duplicate rows and repeated customer IDs. I didn't find any, so I kept all the rows.
 
-My first check was vehicle damage. Among customers who reported past damage, 23.77% showed interest. For everyone else, it was 0.52%.
+The [age chart](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png) showed that 20–29 was the largest group, with 155,203 customers. I also noticed a spike in the [annual premium chart](chart/Annual%20premiums%20up%20to%20the%2099th%20percentile.png). The same value of 2,630 appeared 64,877 times. I couldn't tell why, so I left those values as they were.
 
-Then I split each group by whether the customer already had vehicle insurance.
+## 2. Bivariate analysis
+
+Did the largest age group also have the most interested customers?
+
+I counted 6,374 interested customers aged 20–29. The 40–49 group was about half the size, but 16,319 of them showed interest. I compared the percentages to account for the difference in group size.
+
+![Response rates by age group, highest at 21.24% for ages 40–49](chart/age_response.png)
+
+## 3. Multivariate analysis
+
+I first checked past vehicle damage on its own. Among customers who reported damage, 23.77% showed interest. Then I split each group by whether they already had vehicle insurance.
 
 | Previously insured | Past damage | Customers | Interested | Response rate |
 |---|---|---:|---:|---:|
@@ -19,36 +29,29 @@ Then I split each group by whether the customer already had vehicle insurance.
 | Yes | Yes | 9,922 | 86 | 0.87% |
 | Yes | No | 164,706 | 72 | 0.04% |
 
-![Response rates by past damage for customers with and without previous insurance](chart/damage_and_insurance.png)
+[See the chart for previous insurance and vehicle damage](chart/damage_and_insurance.png)
 
-The first group made up **47.88% of the customer list** and accounted for **97.71% of the people who showed interest**. I’d start there for a small follow-up test. I’d also track how many people actually bought a policy, since the file only records interest.
+I also compared sales channels 26 and 152. I first checked everyone in each channel. Then I looked only at customers who reported damage and had no previous insurance.
 
-## Did the biggest groups get the most responses?
+![Response rates for channels 26 and 152, overall and among customers with past damage and no previous insurance](chart/channel_response.png)
 
-Customers aged 20–29 made up the [largest age group](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png). Of those 155,203 customers, 6,374 showed interest. The 40–49 group was about half the size and had 16,319 interested customers.
+Within that group, 30.70% showed interest in channel 26 and 12.74% in channel 152. The median ages were 49 and 24, respectively. I couldn't tell from these figures how much of the difference came from the channel itself.
 
-I saw a similar pattern when I looked at sales channels.
+## What I found
 
-| Channel | Customers | Interested | Response rate |
-|---|---:|---:|---:|
-| 152 | 134,784 | 3,858 | 2.86% |
-| 26 | 79,700 | 15,891 | 19.94% |
+About **one in four** customers with past damage and no previous insurance showed interest. This group made up 47.88% of the customer list and accounted for 97.71% of all interested customers.
 
-I’d check how many people in each channel had previous insurance and past damage before moving any budget. The two channels may have reached very different groups.
+I saw almost no difference when I grouped customers by how long they'd been with the insurer. The three response rates were 12.25%, 12.27% and 12.25%.
 
-## What I’d check next
-
-The [premium histogram](chart/Annual%20premiums%20up%20to%20the%2099th%20percentile.png) has a spike at 2,630. That exact value appears 64,877 times. I’d ask how the company records premiums before treating it as a common price.
-
-I also grouped customers by how long they’d been with the insurer. The response rates were 12.25%, 12.27% and 12.25%. That gave me little reason to prioritise one of those groups.
+A 1 in `Response` means someone showed interest. The file doesn't tell me whether they bought a policy.
 
 ## Run the notebook
 
-The [CSV](data/vehicle_insurance.csv) is already in the project. Open a terminal in the project folder and run
+The [CSV](data/vehicle_insurance.csv) is already in the project. From the project folder, run
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab vehicle_insurance_project_notebook.ipynb
 ```
 
-In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves three plots in [chart/](chart/).
+In Colab, open the notebook, upload `vehicle_insurance.csv` to the Files panel and select **Runtime → Run all**. The notebook saves [five charts](chart/README.md) in the project folder.
