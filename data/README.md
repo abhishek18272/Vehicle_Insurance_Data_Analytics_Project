@@ -51,11 +51,13 @@ I checked the [age and tenure distributions](../chart/age_and_tenure.png) and th
 
 | Column | How I chose the cutoffs | Groups in the notebook |
 |---|---|---|
-| Age | The 25th, 50th and 75th percentiles | 20–25, 26–36, 37–49, 50–85 years |
-| Annual premium | The same percentiles, using every premium | 2,630–24,405, 24,406–31,669, 31,670–39,400, 39,401–540,165 |
-| Customer tenure | Three equal widths across the observed range | 10–106, 107–202, 203–299 days |
+| Age | The count peaked at 24, so I split the twenties into two groups. | 20–24, 25–29, 30–39, 40–49, 50–59, 60+ years |
+| Annual premium | I kept 2,630 separate and used 25,000 and 35,000 around the next peak. | 2,630 · 2,631–25,000 · 25,001–35,000 · 35,001–50,000 · Over 50,000 |
+| Customer tenure | I chose 30, 90 and 180 days as roughly one, three and six months. | Up to 30, 31–90, 91–180 and over 180 days |
 
-I included the lowest value. Each group also includes its upper limit. For example, everyone aged 25 is in the first age group. I labelled each group with the lowest and highest values I found in it.
+For age I used `right=False`, so a customer aged 25 goes in the 25–29 group. For premium and tenure I kept the upper limit in each group. For example, 90 days falls in the 31–90 group.
+
+The first group is labelled `Up to 2,630`. All 64,877 customers in it had a premium of exactly 2,630, the lowest value in the CSV.
 
 ## Checks I made before grouping
 

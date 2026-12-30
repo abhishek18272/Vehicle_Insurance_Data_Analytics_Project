@@ -14,9 +14,9 @@ I checked for missing values, duplicate rows and repeated customer IDs. I didn't
 
 I plotted the data before deciding how to group it. The CSV calls customer tenure `Vintage`. I renamed it `Tenure_Days` in the notebook because it measures how many days each person had been a customer of the insurer.
 
-![Ages peak at 24. Customer tenure is spread fairly evenly across the 10-day groups.](chart/age_and_tenure.png)
+![The age chart peaks at 24 and again around 43. The tenure chart covers 10 to 299 days.](chart/age_and_tenure.png)
 
-The most common age was 24. Customer tenure ranged from 10 to 299 days, with roughly the same number of customers in each 10-day group.
+The most common age was 24. The count dropped after that and went up again around 43. Customer tenure ranged from 10 to 299 days.
 
 ### Annual premium
 
@@ -28,15 +28,15 @@ I stopped the chart at 72,963 (the 99th percentile) to make it easier to read. I
 
 ### How I chose the groups
 
-I used `pd.cut` for age, premium and tenure. I picked the cutoffs from the distributions above before comparing response rates.
+I looked at the charts first and used `pd.cut` to make the groups.
 
-- For age, I used the quartiles (25, 36 and 49 years). That gave me a narrower group for customers in their early twenties.
-- For annual premium, I used the quartiles from the full dataset (24,405, 31,669 and 39,400). This gave me four groups of similar size despite the high premiums.
-- For customer tenure, I used `bins=3` to split the fairly even distribution into three equal intervals.
+- I split customers in their twenties into 20–24 and 25–29 because the count dropped after 24. I used ten-year groups after that and kept everyone aged 60 and above together.
+- I kept the premium of 2,630 separate since it came up so often. The next peak was around 30,000, so I used 25,000 and 35,000 as cutoffs. The bars got much shorter after 50,000, so I put higher premiums in one group.
+- I didn't see a clear break in the tenure chart. I chose 30, 90 and 180 days because they're close to one, three and six months.
 
-![Customer counts for the four age groups, with 114,505 customers aged 20–25](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png)
+![Customer counts for six age groups. The largest group is 20–24 with 93,869 customers.](chart/How%20many%20customers%20are%20in%20each%20age%20group_.png)
 
-The age groups aren't exactly the same size. For example, 20,636 customers were 25 years old. I kept them all in the first group.
+There were 93,869 customers aged 20–24 and 61,334 aged 25–29.
 
 ### Other columns
 
@@ -46,21 +46,23 @@ I counted the customers in each category. For example, vehicle age already had t
 
 ### Which age group showed the most interest?
 
-The 20–25 group had the most customers. Of the 114,505 people in this group, 4,047 showed interest (3.53%).
+The 20–24 group had the most customers, but only 3.53% showed interest. For ages 25–29, the rate was 4.99%.
 
-The 37–49 group had the most interested customers (20,152) and the highest response rate (21.34%).
+The 40–49 group had the most interested customers (16,319) and the highest response rate (21.24%).
 
-![Response rates by age, from 3.53% for ages 20–25 to a peak of 21.34% for ages 37–49](chart/age_response.png)
+![Response rates by age, from 3.53% for ages 20–24 to a peak of 21.24% for ages 40–49](chart/age_response.png)
 
 <details>
 <summary>See the numbers for each age group</summary>
 
 | Age group | Customers | Interested | Response rate |
 |---|---:|---:|---:|
-| 20–25 | 114,505 | 4,047 | 3.53% |
-| 26–36 | 77,373 | 9,350 | 12.08% |
-| 37–49 | 94,424 | 20,152 | 21.34% |
-| 50–85 | 94,807 | 13,161 | 13.88% |
+| 20–24 | 93,869 | 3,313 | 3.53% |
+| 25–29 | 61,334 | 3,061 | 4.99% |
+| 30–39 | 54,253 | 10,856 | 20.01% |
+| 40–49 | 76,846 | 16,319 | 21.24% |
+| 50–59 | 48,034 | 8,497 | 17.69% |
+| 60+ | 46,773 | 4,664 | 9.97% |
 
 </details>
 
@@ -72,17 +74,18 @@ Customers with vehicles over two years old had the highest response rate (29.37%
 
 ### Annual premium and interest
 
-The response rate dipped from 11.82% to 10.44% between the first two groups, then rose to 12.20% and 14.57%.
+I noticed that 13.11% of customers with a premium of 2,630 showed interest. In the next group, only 9.19% did. The highest rate was 15.21% for premiums above 50,000.
 
 <details>
 <summary>See the numbers for each premium group</summary>
 
 | Annual premium | Customers | Interested | Response rate |
 |---|---:|---:|---:|
-| 2,630–24,405 | 95,283 | 11,261 | 11.82% |
-| 24,406–31,669 | 95,286 | 9,945 | 10.44% |
-| 31,670–39,400 | 95,263 | 11,625 | 12.20% |
-| 39,401–540,165 | 95,277 | 13,879 | 14.57% |
+| 2,630 | 64,877 | 8,505 | 13.11% |
+| 2,631–25,000 | 36,086 | 3,316 | 9.19% |
+| 25,001–35,000 | 135,366 | 14,674 | 10.84% |
+| 35,001–50,000 | 112,576 | 15,316 | 13.61% |
+| Over 50,000 | 32,204 | 4,899 | 15.21% |
 
 </details>
 
@@ -90,11 +93,12 @@ The response rate dipped from 11.82% to 10.44% between the first two groups, the
 
 | Customer tenure | Customers | Interested | Response rate |
 |---|---:|---:|---:|
-| 10–106 days | 127,770 | 15,636 | 12.24% |
-| 107–202 days | 126,225 | 15,513 | 12.29% |
-| 203–299 days | 127,114 | 15,561 | 12.24% |
+| Up to 30 days | 27,526 | 3,404 | 12.37% |
+| 31–90 days | 79,130 | 9,730 | 12.30% |
+| 91–180 days | 118,265 | 14,406 | 12.18% |
+| Over 180 days | 156,188 | 19,170 | 12.27% |
 
-The gap between the highest and lowest rates was only about 0.05 percentage points.
+The gap between the highest and lowest rates was only 0.19 percentage points.
 
 ## 3. Multivariate analysis
 
@@ -125,7 +129,7 @@ When I looked at just this group, the rates were 30.70% for channel 26 and 12.74
 
 ## What I found
 
-I saw a bigger difference in interest across age groups than across tenure groups. Among the four age groups, customers aged 37–49 had the highest response rate. All three tenure groups were close to 12.25%.
+I saw a bigger difference in interest across age groups than across tenure groups. Customers aged 40–49 had the highest response rate (21.24%). The four tenure groups ranged from 12.18% to 12.37%.
 
 Customers with past damage and no previous vehicle insurance made up 47.88% of the full dataset. Among the 46,710 interested customers, 45,642 were in this group. That's **97.71%**.
 
